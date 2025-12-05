@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+model Machine {
+  id                Int     @id @default(autoincrement())
+  name              String
+  status            String
+  temperature       Int
+  energyConsumption Int
+  updatedAt         DateTime @updatedAt @default(now())
+  createdAt         DateTime @default(now()) 
+}
