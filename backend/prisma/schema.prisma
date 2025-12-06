@@ -15,4 +15,15 @@ model Machine {
   energyConsumption Int
   updatedAt         DateTime @updatedAt @default(now())
   createdAt         DateTime @default(now()) 
+  history           MachineHistory[]
+}
+
+model MachineHistory {
+  id                Int      @id @default(autoincrement())
+  machineId         Int
+  temperature       Int
+  energyConsumption Int
+  recordedAt        DateTime @default(now())
+
+  machine           Machine  @relation(fields: [machineId], references: [id])
 }

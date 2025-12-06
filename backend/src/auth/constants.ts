@@ -1,3 +1,3 @@
 export const jwtConstants = {
-  secret: 'scitechsecret2025',
+  secret: process.env.JWT_SECRET || 'scitechsecret2025',
 };

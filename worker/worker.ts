@@ -3,7 +3,7 @@ import axios from 'axios';
 
 config();
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
+const API_BASE_URL = process.env.BASE_URL || 'http://localhost:3001';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@example.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
 const UPDATE_INTERVAL_TEMP_MS = parseInt(process.env.UPDATE_INTERVAL_TEMP_MS || '5000'); // Default 5 seconds

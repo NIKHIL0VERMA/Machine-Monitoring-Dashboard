@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useAuth } from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
-import { io, Socket } from "socket.io-client";
-import { getMachines, logoutUser } from "../../utils/api";
+import { logoutUser } from "../../utils/api";
+import { useDashboardData } from "./useDashboardData";
+import { DashboardSkeleton } from "./DashboardSkeleton";
 
 interface Machine {
   id: number;
@@ -14,46 +13,8 @@ interface Machine {
 }
 
 export default function Dashboard() {
-  const { token, isLoading } = useAuth();
-  const [machines, setMachines] = useState<Machine[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const { machines, loading, error } = useDashboardData();
   const router = useRouter();
-
-  useEffect(() => {
-    if (isLoading) return;
-
-    const fetchData = async () => {
-      setLoading(true);
-      const { data, error: apiError } = await getMachines();
-      if (apiError) {
-        setError(apiError);
-      } else if (data) {
-        setMachines(data);
-      }
-      setLoading(false);
-    };
-    if (token) fetchData();
-  }, [token, isLoading]);
-
-  useEffect(() => {
-    if (isLoading || !token) return;
-
-    const socket: Socket = io("http://localhost:3001", {
-      auth: { token },
-      transports: ["websocket"],
-    });
-    socket.on("machines", (data: Machine[]) => {
-      setMachines(data);
-    });
-    socket.on("machineUpdated", (update: Machine) => {
-      setMachines((old) => old.map((m) => (m.id === update.id ? { ...m, ...update } : m)));
-    });
-    socket.on("connect_error", () => setError("Socket Error! (Auth?)"));
-    return () => {
-      socket.disconnect();
-    };
-  }, [token, isLoading]);
 
   const handleLogout = () => {
     logoutUser();
@@ -71,7 +32,7 @@ export default function Dashboard() {
         </button>
       </div>
       {loading ? (
-        <div className="text-center py-10 text-xl font-medium text-neutral-600 dark:text-neutral-300 animate-pulse">Loading machines...</div>
+        <DashboardSkeleton />
       ) : error ? (
         <div className="text-red-500 dark:text-red-400 text-center py-10 text-xl font-medium animate-shake">{error}</div>
       ) : (

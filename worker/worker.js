@@ -39,7 +39,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var dotenv_1 = require("dotenv");
 var axios_1 = require("axios");
 (0, dotenv_1.config)();
-var API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
+var API_BASE_URL = process.env.BASE_URL || 'http://localhost:3001';
 var ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@example.com';
 var ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
 var UPDATE_INTERVAL_TEMP_MS = parseInt(process.env.UPDATE_INTERVAL_TEMP_MS || '5000'); // Default 5 seconds

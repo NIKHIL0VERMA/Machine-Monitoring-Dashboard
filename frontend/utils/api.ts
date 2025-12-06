@@ -8,7 +8,15 @@ interface ApiResponse<T> {
   error?: string;
 }
 
-interface Machine {
+export interface MachineHistory {
+  id: number;
+  machineId: number;
+  temperature: number;
+  energyConsumption: number;
+  recordedAt: string;
+}
+
+export interface Machine {
   id: number;
   name: string;
   status: string;
@@ -16,7 +24,7 @@ interface Machine {
   energyConsumption: number;
   updatedAt: string;
   createdAt: string;
-  history?: Machine[];
+  history?: MachineHistory[];
 }
 
 interface AuthResponse {
@@ -61,13 +69,10 @@ export const getMachines = async (): Promise<ApiResponse<Machine[]>> => {
 
 export const getMachineDetails = async (
   id: string,
-  startTime?: string,
-  endTime?: string
+  timeRange: "live" | "24h" | "1w" | "1m" = "live"
 ): Promise<ApiResponse<Machine>> => {
   try {
-    const params: Record<string, string> = {};
-    if (startTime) params.startTime = startTime;
-    if (endTime) params.endTime = endTime;
+    const params: Record<string, string> = { timeRange };
 
     const res = await axios.get(`${API_BASE_URL}/machines/${id}`, {
       headers: getAuthHeaders(),

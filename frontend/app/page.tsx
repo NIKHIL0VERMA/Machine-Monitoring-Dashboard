@@ -1,44 +1,14 @@
 "use client";
-import { useState } from "react";
-import { useAuth } from "../context/AuthContext";
-import { loginUser } from "../utils/api";
+import { useLogin } from "./useLogin";
 
 export default function Home() {
-  const { login } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-    try {
-      const { data, error: apiError } = await loginUser(email, password);
-      if (apiError) throw new Error(apiError);
-      if (data?.access_token) {
-        login(data.access_token);
-      } else {
-        throw new Error("Login failed: No token received.");
-      }
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { email, setEmail, password, setPassword, error, loading, handleSubmit } = useLogin();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--background)] p-4">
       <div className="bg-[var(--card-background)] rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 w-full max-w-md p-8 space-y-6 border border-[var(--card-border)] animate-fade-in">
         <h2 className="text-4xl font-bold text-center text-[var(--foreground)] mb-2">Welcome</h2>
         <p className="text-center text-lg text-neutral-600 dark:text-neutral-400">Sign in to your account</p>
-        <div className="mb-6 p-4 bg-primary-50 dark:bg-primary-950 border border-primary-200 dark:border-primary-700 rounded-lg text-sm text-primary-800 dark:text-primary-200 shadow-inner animate-slide-in-up">
-          <p className="font-semibold text-base mb-1">Demo Credentials:</p>
-          <p className="text-sm">Email: <b className="font-medium">admin@example.com</b></p>
-          <p className="text-sm">Password: <b className="font-medium">password123</b></p>
-        </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <input
             type="email"

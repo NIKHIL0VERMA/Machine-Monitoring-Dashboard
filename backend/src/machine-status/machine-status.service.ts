@@ -23,16 +23,20 @@ export class MachineStatusService {
       const minutesSinceUpdate = (now.getTime() - updatedAt.getTime()) / (1000 * 60);
 
       if (machine.status === 'Running' && minutesSinceUpdate >= IDLE_THRESHOLD_MINUTES) {
-        await prisma.machine.update({
-          where: { id: machine.id },
-          data: { status: 'Idle' },
-        });
+        await prisma.$transaction([
+          prisma.machine.update({
+            where: { id: machine.id },
+            data: { status: 'Idle' },
+          }),
+        ]);
         this.logger.warn(`Machine ${machine.name} (ID: ${machine.id}) set to Idle.`);
       } else if (machine.status === 'Idle' && minutesSinceUpdate >= STOPPED_THRESHOLD_MINUTES) {
-        await prisma.machine.update({
-          where: { id: machine.id },
-          data: { status: 'Stopped' },
-        });
+        await prisma.$transaction([
+          prisma.machine.update({
+            where: { id: machine.id },
+            data: { status: 'Stopped' },
+          }),
+        ]);
         this.logger.error(`Machine ${machine.name} (ID: ${machine.id}) set to Stopped.`);
       }
     }

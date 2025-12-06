@@ -1,4 +1,4 @@
-import { prisma } from './prisma';
+import { prisma, Prisma } from './prisma';
 
 export async function runSeed() {
   const count = await prisma.machine.count();
@@ -26,6 +26,32 @@ export async function runSeed() {
       ],
     });
     console.log('Machines seeded');
+
+    // Seed MachineHistory data
+    const createdMachines = await prisma.machine.findMany();
+    const historyToCreate: Prisma.MachineHistoryCreateManyInput[] = [];
+    const twentyDaysAgo = new Date();
+    twentyDaysAgo.setDate(twentyDaysAgo.getDate() - 20);
+
+    createdMachines.forEach(machine => {
+      for (let i = 0; i < 500; i++) {
+        const randomTime = new Date(
+          twentyDaysAgo.getTime() + Math.random() * (new Date().getTime() - twentyDaysAgo.getTime())
+        );
+        historyToCreate.push({
+          machineId: machine.id,
+          temperature: machine.temperature + Math.floor(Math.random() * 21) - 10, // +/- 10 degrees
+          energyConsumption: machine.energyConsumption + Math.floor(Math.random() * 201) - 100, // +/- 100 kWh
+          recordedAt: randomTime,
+        });
+      }
+    });
+
+    await prisma.machineHistory.createMany({
+      data: historyToCreate,
+    });
+    console.log('Machine history seeded');
+
   } else {
     console.log('Machines already present, skipping seeding');
   }

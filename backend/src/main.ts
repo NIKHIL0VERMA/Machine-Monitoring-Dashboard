@@ -4,8 +4,8 @@ import { runSeed } from './lib/seed';
 import dotenv from 'dotenv';
 
 async function bootstrap() {
-  await runSeed();
   dotenv.config();
+  await runSeed();
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({

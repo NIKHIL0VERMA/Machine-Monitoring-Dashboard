@@ -1,6 +1,20 @@
 import { Controller, Get, Param, Post, Body, UseGuards, Query } from '@nestjs/common';
 import { MachinesService } from './machines.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { PartialType } from '@nestjs/mapped-types';
+import { Machine } from '../generated/prisma/client';
+
+class MachineClass implements Required<Machine> {
+  id: number;
+  name: string;
+  status: string;
+  temperature: number;
+  energyConsumption: number;
+  updatedAt: Date;
+  createdAt: Date;
+}
+
+export class UpdateMachineDto extends PartialType(MachineClass) {}
 
 @UseGuards(JwtAuthGuard)
 @Controller('machines')
@@ -15,18 +29,16 @@ export class MachinesController {
   @Get(':id')
   getById(
     @Param('id') id: string,
-    @Query('startTime') startTime?: string,
-    @Query('endTime') endTime?: string,
+    @Query('timeRange') timeRange?: 'live' | '24h' | '1w' | '1m',
   ) {
     return this.machinesService.getById(
       Number(id),
-      startTime ? new Date(startTime) : undefined,
-      endTime ? new Date(endTime) : undefined,
+      timeRange,
     );
   }
 
   @Post(':id/update')
-  updateQ(@Param('id') id: string, @Body() body: any) {
+  update(@Param('id') id: string, @Body() body: UpdateMachineDto) {
     return this.machinesService.update(Number(id), body);
   }
 }
