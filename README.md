@@ -2,6 +2,24 @@
 
 Scitech Industries - SDE Intern Assessment project is a Machine Monitoring Dashboard built with a Next.js frontend, a NestJS backend, and a worker service for data updates.
 
+## Screenshots
+
+### Login Page
+
+![Login Page](assets/login.png)
+
+### Dashboard Page
+
+![Dashboard Page](assets/dashboard.png)
+
+### Live Temperature Trend
+
+![Live Temperature Trend](assets/live-temp-trend.png)
+
+### Monthly Energy Trend
+
+![Monthly Energy Trend](assets/month-energy-trend.png)
+
 ## Table of Contents
 
 - [Features](#features)
@@ -11,6 +29,7 @@ Scitech Industries - SDE Intern Assessment project is a Machine Monitoring Dashb
 - [Frontend Pages](#frontend-pages)
 - [Login Credentials](#login-credentials)
 - [Worker Service](#worker-service)
+- [License](#license)
 
 
 ## Features
@@ -49,7 +68,7 @@ To set up and run the project locally, follow these steps:
 
     ```bash
     git clone git@github.com:NIKHIL0VERMA/Machine-Monitoring-Dashboard.git
-    cd machine_dashboard
+    cd Machine-Monitoring-Dashboard
     ```
 
 2.  **Install Root Dependencies:**
@@ -66,18 +85,7 @@ To set up and run the project locally, follow these steps:
     npm run install-all
     ```
 
-4.  **Database Setup (Backend Only - if using SQLite):**
-
-    Navigate to the `backend` directory and run Prisma migrations to set up the database. If you are using another database, configure it accordingly.
-
-    ```bash
-    cd backend
-    npx prisma migrate dev --name init
-    npx prisma generate
-    cd ..
-    ```
-
-5.  **Environment Variables:**
+4.  **Environment Variables:**
 
     Both the backend and worker services require environment variables for configuration. Create a `.env` file in their respective root directories (e.g., `backend/.env` and `worker/.env`).
 
@@ -99,13 +107,39 @@ To set up and run the project locally, follow these steps:
     BASE_URL="http://localhost:3001"
     UPDATE_INTERVAL_TEMP_MS="5000"
     UPDATE_INTERVAL_ENERGY_MS="10000"
-    NUM_MACHINES_TO_UPDATE="2"
+    NUM_MACHINES_TO_UPDATE="3"
     ```
 
     ### `frontend/.env`
 
     ```dotenv
     NEXT_PUBLIC_API_BASE_URL="http://localhost:3001"
+    ```
+
+
+5.  **Database Setup (Backend Only - if using SQLite):**
+
+    Navigate to the `backend` directory and run Prisma migrations to set up the database. If you are using another database, configure it accordingly.
+
+    ```bash
+    cd backend
+    npx prisma migrate dev --name init
+    npx prisma generate
+    cd ..
+    ```
+
+6.  **Run the applications:**
+
+    First, start the backend and frontend services:
+
+    ```bash
+    npm run start
+    ```
+
+    Once the backend is running, in a *separate terminal*, start the worker service:
+
+    ```bash
+    npm run start-worker
     ```
 
 ## Available Scripts
@@ -146,3 +180,8 @@ All backend API endpoints are prefixed with `/api`.
 ## Worker Service
 
 The worker service (`worker/worker.ts`) is responsible for sending periodic updates to the backend API to simulate changing machine data. Its behavior is configured via the environment variables defined in `worker/.env`.
+
+## License
+
+© 2025 Nikhil Verma. All rights reserved.  
+This code is submitted for evaluation purposes only. Do not use, copy, or distribute without explicit permission.
